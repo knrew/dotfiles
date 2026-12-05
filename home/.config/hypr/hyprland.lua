@@ -74,7 +74,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("nm-applet --indicator")
   hl.exec_cmd("google-chrome-stable")
-  hl.exec_cmd("herdr-app")
+  hl.exec_cmd("env LANGUAGE=ja herdr-app")
   hl.exec_cmd(
     [[alacritty --class draftpad,draftpad --title draftpad -e nvim "$HOME/Documents/draft.md"]]
   )
