@@ -19,5 +19,7 @@
   "theme": "catppuccin-latte",
   "appearance": "light",
   "font": "SauceCodePro Nerd Font",
-  "font_size": 14
+  "font_size": 14,
+  "font_weight": 400,
+  "font_weight_bold": 700
 }
