@@ -49,7 +49,7 @@ hl.config({
 
 hl.device({ name = "elecom-elecom-trackball-mouse-1", natural_scroll = true })
 
-hl.window_rule({ match = { class = "^herdr$" }, workspace = "3 silent" })
+hl.window_rule({ match = { class = "^herdr-app$" }, workspace = "3 silent" })
 hl.window_rule({
   match = { class = [[(?i)^(google-chrome(-stable)?|com\.google\.chrome)$]] },
   workspace = "2 silent",
@@ -73,7 +73,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("fcitx5 -d")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("nm-applet --indicator")
-  hl.exec_cmd("alacritty --class herdr,herdr --title Herdr -e herdr")
+  hl.exec_cmd("google-chrome-stable")
+  hl.exec_cmd("herdr-app")
   hl.exec_cmd(
     [[alacritty --class draftpad,draftpad --title draftpad -e nvim "$HOME/Documents/draft.md"]]
   )
