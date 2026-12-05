@@ -107,7 +107,7 @@ rows = [
 row_gap = 1
 
 [ui.sound]
-enabled = false
+enabled = true
 
 [ui.toast]
 delivery = "system"
