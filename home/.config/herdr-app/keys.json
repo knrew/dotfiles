@@ -63,6 +63,7 @@
     "alt-pagedown": "agent.next",
     "alt-t": "tab.new",
     "alt-shift-t": "tab.close",
+    "alt-shift-n": "space.new",
     "alt-o": "pane.split:right",
     "alt-e": "pane.split:down",
     "alt-shift-w": "tab.close",
