@@ -65,6 +65,7 @@
     "alt-shift-t": "tab.close",
     "alt-o": "pane.split:right",
     "alt-e": "pane.split:down",
+    "alt-shift-w": "tab.close",
     "alt-shift-x": "pane.close",
     "alt-f": "pane.zoom",
     "alt-b": "layout.toggle:sidebar"
