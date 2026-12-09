@@ -6,7 +6,50 @@ local terminal = "alacritty"
 local config_dir = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
 local config_root = "'" .. (config_dir .. ".."):gsub("'", "'\\''") .. "'"
 
+local internal_monitor = "eDP-1"
+local external_monitor = "desc:Dell Inc. DELL S2725DC BDLL3K4"
+
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+hl.monitor({ output = internal_monitor, mode = "preferred", position = "0x0", scale = 1 })
+hl.monitor({ output = external_monitor, mode = "preferred", position = "-2560x0", scale = 1 })
+
+local function assign_workspaces_to_monitors()
+  local internal = hl.get_monitor(internal_monitor)
+  local external = hl.get_monitor(external_monitor)
+  if not internal or not external then
+    return
+  end
+
+  for number = 1, 10 do
+    hl.workspace_rule({
+      workspace = tostring(number),
+      monitor = number == 10 and internal.name or external.name,
+    })
+  end
+
+  for number = 1, 10 do
+    local workspace = hl.get_workspace(tostring(number))
+    local monitor = number == 10 and internal or external
+    if workspace and workspace.monitor.name ~= monitor.name then
+      hl.dispatch(hl.dsp.workspace.move({ workspace = workspace, monitor = monitor }))
+    end
+  end
+
+  local focused = hl.get_active_monitor()
+  if internal.active_workspace.addressable_name ~= "10" then
+    hl.dispatch(hl.dsp.focus({ workspace = "10" }))
+  end
+  local external_workspace = tonumber(external.active_workspace.addressable_name)
+  if not external_workspace or external_workspace < 1 or external_workspace > 9 then
+    hl.dispatch(hl.dsp.focus({ workspace = "1" }))
+  end
+  if focused and hl.get_active_monitor().name ~= focused.name then
+    hl.dispatch(hl.dsp.focus({ monitor = focused }))
+  end
+end
+
+hl.on("monitor.added", assign_workspaces_to_monitors)
+hl.on("config.reloaded", assign_workspaces_to_monitors)
 
 hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
