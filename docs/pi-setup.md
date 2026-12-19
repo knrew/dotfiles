@@ -32,7 +32,22 @@ pi --version
 
 Claude Code経由でもClaudeを使う場合は、Claude Codeの公式インストーラーでCLIを入れ、`claude --version` で確認する。 [Claude Codeのインストール](https://code.claude.com/docs/en/setup#install-claude-code)
 
-### 2. 端末で認証する
+### 2. 対話シェル用の拡張を配置する
+
+`!i` で対話シェルを開けるように、Pi 1.10.0の公式サンプル `interactive-shell.ts` を `~/.pi/agent/extensions/` に配置する。Piは起動時にこのファイルを読み込む。 [interactive-shell.ts](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts)
+
+```sh
+(
+  set -e
+  pi_shell_sample=$(mktemp)
+  trap 'rm -f "$pi_shell_sample"' EXIT
+  curl -fsSL -o "$pi_shell_sample" \
+    https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts
+  cp -n "$pi_shell_sample" "$HOME/.pi/agent/extensions/interactive-shell.ts"
+)
+```
+
+### 3. 端末で認証する
 
 ```sh
 pi auth login openai-codex
@@ -40,13 +55,14 @@ pi auth login openai-codex
 
 Claude Code経由のモデルを使う場合は `claude auth login` を実行し、Pi内で `/claude-code-status` を確認する。GitHubのIssueやPRを `gh` で扱う場合は、GitHub CLIを入れて `gh auth login` を実行する。 [Piの認証コマンド](https://docs.pi.dev/latest/cli#credential-commands) · [pi-claude-codeの認証](https://github.com/earendil-works/pi-claude-code/blob/d5b5e04c314d3452d357174d16d10dda34daa2d2/README.md#login-and-logout) · [GitHub CLIの認証](https://cli.github.com/manual/gh_auth_login)
 
-### 3. Piを起動して確認する
+### 4. Piを起動して確認する
 
 `pi` を起動すると、`settings.json` の `packages` にある未導入の拡張が、指定のnpm版またはGitコミットで自動的にインストールされる。取得に失敗した拡張は、次の起動時か `/reload` で再試行される。 [Pi 1.10.0のパッケージ管理](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/packages.md#install-and-manage-packages)
 
 1. `/model` で使用するOpenAI Codexモデルを確認する。
 1. `/context`、`/lens-health`、`/fff-health` で拡張が応答することを確認する。
 1. `/mcp` で `chrome-devtools` が接続済みになったら、Piに `list_pages` でChromeのページ一覧を確認するよう依頼する。
+1. `!i bash --noprofile --norc -i` で対話シェルを開き、`exit` でPiに戻ることを確認する。
 
 Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたときに、専用の一時プロファイルでChromeを起動する。安定版の標準位置から自動検出するので、Chromeを独自の場所に入れた端末では、`~/.pi/agent/mcp.json` の `mcpServers.chrome-devtools.args` に `--executable-path=/path/to/chrome` を追加する。配置先は端末固有のため、共有する差分からは外す。 [Chrome DevTools MCPの動作確認](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt) · [Chrome起動オプション](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/#browser-launch-options)
 
@@ -61,20 +77,3 @@ Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたと�
     ./node_modules/.bin/ast-grep --version
 )
 ```
-
-## 対話シェルを使う場合
-
-`!git status` のようなコマンドはPiの標準機能で実行できる。Piの画面から `!i bash -i` で対話シェルを開いたり、`!vim` でエディターを操作したりしたい場合は、Pi 1.10.0の公式サンプルを追加する。 [Piの端末コマンド](https://docs.pi.dev/latest/usage#run-a-terminal-command) · [interactive-shell.ts](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts)
-
-```sh
-(
-  set -e
-  pi_shell_sample=$(mktemp)
-  trap 'rm -f "$pi_shell_sample"' EXIT
-  curl -fsSL -o "$pi_shell_sample" \
-    https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts
-  cp -n "$pi_shell_sample" "$HOME/.pi/agent/extensions/interactive-shell.ts"
-)
-```
-
-Piを起動済みなら `/reload` を実行する。`!i bash --noprofile --norc -i` で対話シェルを開き、`exit` でPiに戻ることを確認する。
