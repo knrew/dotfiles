@@ -1,18 +1,20 @@
 # Piのセットアップ
 
-Pi 1.10.0、拡張、Chrome DevTools MCPを新しいLinuxまたはmacOSの端末にセットアップする。先に[リポジトリのセットアップ手順](../README.md#セットアップ手順)に従い、`dotkoke install` で初期設定を `~/.config/pi-bootstrap/` に展開する。
+Pi 1.10.0、拡張、Chrome DevTools MCPを新しいLinuxまたはmacOSの端末にセットアップする。先に[リポジトリのセットアップ手順](../README.md#セットアップ手順)に従い、`dotkoke install` で `~/.pi/agent/` と `~/.pi-lens/` に設定ファイルへのリンクを作る。
 
 ## 管理する設定
 
 | dotfiles内のファイル | 配置先 | 内容 |
 | --- | --- | --- |
-| [`agent/settings.json`](../home/.config/pi-bootstrap/agent/settings.json) | `~/.pi/agent/settings.json` | 既定のモデル、表示設定、導入するパッケージ |
-| [`agent/mcp.json`](../home/.config/pi-bootstrap/agent/mcp.json) | `~/.pi/agent/mcp.json` | Chrome DevTools MCPの起動設定 |
-| [`agent/pi-fff.json`](../home/.config/pi-bootstrap/agent/pi-fff.json) | `~/.pi/agent/pi-fff.json` | `tools-and-ui` モード |
-| [`agent/extensions/pi-context-view.json`](../home/.config/pi-bootstrap/agent/extensions/pi-context-view.json) | `~/.pi/agent/extensions/pi-context-view.json` | 自動プローブを無効化 |
-| [`lens/config.json`](../home/.config/pi-bootstrap/lens/config.json) | `~/.pi-lens/config.json` | 自動整形、自動修正、LSPクイックフィックスを無効化 |
+| [`home/.pi/agent/settings.json`](../home/.pi/agent/settings.json) | `~/.pi/agent/settings.json` | 既定のモデル、表示設定、導入するパッケージ |
+| [`home/.pi/agent/mcp.json`](../home/.pi/agent/mcp.json) | `~/.pi/agent/mcp.json` | Chrome DevTools MCPの起動設定 |
+| [`home/.pi/agent/pi-fff.json`](../home/.pi/agent/pi-fff.json) | `~/.pi/agent/pi-fff.json` | `tools-and-ui` モード |
+| [`home/.pi/agent/extensions/pi-context-view.json`](../home/.pi/agent/extensions/pi-context-view.json) | `~/.pi/agent/extensions/pi-context-view.json` | 自動プローブを無効化 |
+| [`home/.pi-lens/config.json`](../home/.pi-lens/config.json) | `~/.pi-lens/config.json` | 自動整形、自動修正、LSPクイックフィックスを無効化 |
 
-初期設定は `home/.config/pi-bootstrap/` に置く。Piはモデルの選択や変更履歴の既読状態を `settings.json` に書き込むため、`dotkoke` で展開した初期設定を各配置先に通常のファイルとしてコピーする。後で設定を共有するときは、反映したい項目をテンプレートに書き戻す。既存端末へ反映するときは、手元の変更と差分を確認してから反映する。パッケージの公開版とGitコミットは `settings.json` で指定する。更新するときは確認済みの版やコミットに書き換える。 [Piの設定](https://docs.pi.dev/latest/configuration) · [Piのパッケージ](https://docs.pi.dev/latest/packages)
+Piでモデルを選んだり拡張を追加したりすると、`settings.json` への書き込みがdotfilesに反映される。変更履歴の既読状態も同じファイルに記録されるので、共有する項目をコミット前に確認する。パッケージの更新では、確認済みの公開版またはGitコミットを `settings.json` に指定する。 [Piの設定](https://docs.pi.dev/latest/configuration) · [Piのパッケージ](https://docs.pi.dev/latest/packages)
+
+Piをすでに使っている端末では、`dotkoke install` に `--dry-run` を付けて、置き換わるファイルを確認する。`dotkoke install` が既存ファイルをバックアップしたら、引き継ぎたい項目をdotfilesの設定に反映する。`mcp.json` に追加するサーバーの認証情報は、環境変数やサーバーが対応する認証機能で渡す。
 
 認証は端末ごとに行う。`auth.json`、`mcp-auth.json`、Claude Codeの認証情報は各クライアントが保存する。`trust.json` は端末ごとに信頼するプロジェクトを選ぶ。`models-store.json`、`npm/`、`git/`、`install/`、検索キャッシュ、診断ログは各端末で生成される。過去セッションや `pi-undo` の記録を移行したい場合は、作業内容を含むデータとして個別にバックアップする。 [Piの設定ディレクトリ](https://docs.pi.dev/latest/configuration#agent-directory) · [セッション形式](https://docs.pi.dev/latest/session-format)
 
@@ -30,15 +32,7 @@ pi --version
 
 Claude Code経由でもClaudeを使う場合は、Claude Codeの公式インストーラーでCLIを入れ、`claude --version` で確認する。 [Claude Codeのインストール](https://code.claude.com/docs/en/setup#install-claude-code)
 
-### 2. Piの設定を配置する
-
-```sh
-mkdir -p "$HOME/.pi/agent" "$HOME/.pi-lens"
-cp -RLn "$HOME/.config/pi-bootstrap/agent/." "$HOME/.pi/agent/"
-cp -n "$HOME/.config/pi-bootstrap/lens/config.json" "$HOME/.pi-lens/config.json"
-```
-
-Chromeは安定版の標準位置から自動検出する。独自の場所に入れた端末では、`~/.pi/agent/mcp.json` の `chrome-devtools.args` に `--executable-path=/path/to/chrome` を追加する。 [Chrome起動オプション](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/#browser-launch-options)
+### 2. 対話シェル用の拡張を取得する
 
 対話シェル用の拡張はPi 1.10.0の公式サンプルから取得する。 [interactive-shell.ts](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts)
 
@@ -60,7 +54,7 @@ Chromeは安定版の標準位置から自動検出する。独自の場所に�
 ```sh
 bash <<'EOF'
 set -euo pipefail
-jq -r '.packages[]' "$HOME/.config/pi-bootstrap/agent/settings.json" |
+jq -r '.packages[]' "$HOME/.pi/agent/settings.json" |
   while IFS= read -r package; do
     pi install "$package"
   done
@@ -95,4 +89,4 @@ Claude Code経由のモデルを使う場合は `claude auth login` を実行し
 1. `/mcp` で `chrome-devtools` が接続済みになったら、Piに `list_pages` でChromeのページ一覧を確認するよう依頼する。
 1. 対話シェルは `!i bash --noprofile --norc -i` で開き、`exit` でPiへ戻ることを確認する。
 
-Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたときに、専用の一時プロファイルでChromeを起動する。 [Chrome DevTools MCPの動作確認](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt)
+Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたときに、専用の一時プロファイルでChromeを起動する。安定版の標準位置から自動検出するので、Chromeを独自の場所に入れた端末では、`~/.pi/agent/mcp.json` の `mcpServers.chrome-devtools.args` に `--executable-path=/path/to/chrome` を追加する。配置先は端末固有のため、共有する差分からは外す。 [Chrome DevTools MCPの動作確認](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt) · [Chrome起動オプション](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/#browser-launch-options)
