@@ -1,8 +1,8 @@
 # Piのセットアップ
 
-Pi 1.10.0、拡張、Chrome DevTools MCPを新しいLinuxまたはmacOSの端末にセットアップする。先に[リポジトリのセットアップ手順](../README.md#セットアップ手順)に従い、`dotkoke install` で `~/.pi/agent/` と `~/.pi-lens/` に設定ファイルへのリンクを作る。
+Pi 1.10.0、拡張、Chrome DevTools MCPを新しいLinuxまたはmacOSの端末にセットアップする。先に[リポジトリのセットアップ手順](../README.md#セットアップ手順)に従い、`dotkoke install` で `~/.pi/agent/` と `~/.pi-lens/` に設定ファイルと対話シェル用拡張へのリンクを作る。
 
-## 管理する設定
+## 管理するファイル
 
 | dotfiles内のファイル | 配置先 | 内容 |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Pi 1.10.0、拡張、Chrome DevTools MCPを新しいLinuxまたはmacOSの端末
 | [`home/.pi/agent/mcp.json`](../home/.pi/agent/mcp.json) | `~/.pi/agent/mcp.json` | Chrome DevTools MCPの起動設定 |
 | [`home/.pi/agent/pi-fff.json`](../home/.pi/agent/pi-fff.json) | `~/.pi/agent/pi-fff.json` | `tools-and-ui` モード |
 | [`home/.pi/agent/extensions/pi-context-view.json`](../home/.pi/agent/extensions/pi-context-view.json) | `~/.pi/agent/extensions/pi-context-view.json` | 自動プローブを無効化 |
+| [`home/.pi/agent/extensions/interactive-shell.ts`](../home/.pi/agent/extensions/interactive-shell.ts) | `~/.pi/agent/extensions/interactive-shell.ts` | `!i` で対話コマンドを実行するPi 1.10.0の公式サンプル |
 | [`home/.pi-lens/config.json`](../home/.pi-lens/config.json) | `~/.pi-lens/config.json` | 自動整形、自動修正、LSPクイックフィックスを無効化 |
 
 Piでモデルを選んだり拡張を追加したりすると、`settings.json` への書き込みがdotfilesに反映される。変更履歴の既読状態も同じファイルに記録されるので、共有する項目をコミット前に確認する。パッケージの更新では、確認済みの公開版またはGitコミットを `settings.json` に指定する。 [Piの設定](https://docs.pi.dev/latest/configuration) · [Piのパッケージ](https://docs.pi.dev/latest/packages)
@@ -32,22 +33,7 @@ pi --version
 
 Claude Code経由でもClaudeを使う場合は、Claude Codeの公式インストーラーでCLIを入れ、`claude --version` で確認する。 [Claude Codeのインストール](https://code.claude.com/docs/en/setup#install-claude-code)
 
-### 2. 対話シェル用の拡張を配置する
-
-`!i` で対話シェルを開けるように、Pi 1.10.0の公式サンプル `interactive-shell.ts` を `~/.pi/agent/extensions/` に配置する。Piは起動時にこのファイルを読み込む。 [interactive-shell.ts](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts)
-
-```sh
-(
-  set -e
-  pi_shell_sample=$(mktemp)
-  trap 'rm -f "$pi_shell_sample"' EXIT
-  curl -fsSL -o "$pi_shell_sample" \
-    https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/examples/extensions/interactive-shell.ts
-  cp -n "$pi_shell_sample" "$HOME/.pi/agent/extensions/interactive-shell.ts"
-)
-```
-
-### 3. 端末で認証する
+### 2. 端末で認証する
 
 ```sh
 pi auth login openai-codex
@@ -55,9 +41,11 @@ pi auth login openai-codex
 
 Claude Code経由のモデルを使う場合は `claude auth login` を実行し、Pi内で `/claude-code-status` を確認する。GitHubのIssueやPRを `gh` で扱う場合は、GitHub CLIを入れて `gh auth login` を実行する。 [Piの認証コマンド](https://docs.pi.dev/latest/cli#credential-commands) · [pi-claude-codeの認証](https://github.com/earendil-works/pi-claude-code/blob/d5b5e04c314d3452d357174d16d10dda34daa2d2/README.md#login-and-logout) · [GitHub CLIの認証](https://cli.github.com/manual/gh_auth_login)
 
-### 4. Piを起動して確認する
+### 3. Piを起動して確認する
 
 `pi` を起動すると、`settings.json` の `packages` にある未導入の拡張が、指定のnpm版またはGitコミットで自動的にインストールされる。取得に失敗した拡張は、次の起動時か `/reload` で再試行される。 [Pi 1.10.0のパッケージ管理](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/packages.md#install-and-manage-packages)
+
+対話シェル用の拡張は `~/.pi/agent/extensions/interactive-shell.ts` から自動で読み込まれる。 [Pi 1.10.0の拡張の配置先](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/extensions.md#extension-locations)
 
 1. `/model` で使用するOpenAI Codexモデルを確認する。
 1. `/context`、`/lens-health`、`/fff-health` で拡張が応答することを確認する。
