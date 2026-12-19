@@ -38,8 +38,6 @@ cp ~/.dotfiles/home/.config/dotkoke/dotkoke_config_template.toml ~/.dotfiles/hom
 dotkoke install --config ~/.dotfiles/home/.config/dotkoke/dotkoke_config.toml
 ```
 
-Piを使う端末では、[Piのセットアップ](docs/pi-setup.md)に従って拡張とMCPを導入する。
-
 ## 運用ルール
 
 - 新しいファイルの作成は，`.dotfiles/home/`以下で行う．$HOME以下に直接ファイル作成は行わない．ファイルを作成した場合，`dotkoke install`により展開する．
