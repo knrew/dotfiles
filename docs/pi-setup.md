@@ -22,7 +22,7 @@ Piをすでに使っている端末では、`dotkoke install` に `--dry-run` �
 
 ### 1. 必要なコマンドを入れる
 
-Node.jsのLTS版（22.19.0以上）、npmとnpx、Git 2.32以上、Bash、jq、ripgrep、Google Chromeの安定版を入れる。Pi本体はnpmでバージョンを指定してユーザー領域に入れる。`~/.local/bin` はシェルの `PATH` に加える。 [Piのインストール](https://docs.pi.dev/latest/quickstart#1-install-pi) · [Chrome DevTools MCPの要件](https://github.com/ChromeDevTools/chrome-devtools-mcp#requirements) · [pi-undoの要件](https://github.com/Ahm3tJ4f/pi-undo/blob/v1.0.0/README.md#requirements)
+Node.jsのLTS版（22.19.0以上）、npmとnpx、Git 2.32以上、Bash、ripgrep、Google Chromeの安定版を入れる。Pi本体はnpmでバージョンを指定してユーザー領域に入れる。`~/.local/bin` はシェルの `PATH` に加える。 [Piのインストール](https://docs.pi.dev/latest/quickstart#1-install-pi) · [Chrome DevTools MCPの要件](https://github.com/ChromeDevTools/chrome-devtools-mcp#requirements) · [pi-undoの要件](https://github.com/Ahm3tJ4f/pi-undo/blob/v1.0.0/README.md#requirements)
 
 ```sh
 npm install -g --prefix "$HOME/.local" --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
@@ -47,22 +47,26 @@ Claude Code経由でもClaudeを使う場合は、Claude Codeの公式インス�
 )
 ```
 
-### 3. 拡張を取得する
-
-初回は `settings.json` の一覧を使って、パッケージを明示的にインストールする。
+### 3. 端末で認証する
 
 ```sh
-bash <<'EOF'
-set -euo pipefail
-jq -r '.packages[]' "$HOME/.pi/agent/settings.json" |
-  while IFS= read -r package; do
-    pi install "$package"
-  done
-pi list
-EOF
+pi auth login openai-codex
 ```
 
-npm 12で `@ast-grep/cli@0.51.3` の `postinstall` が保留と表示され、その版を確認して承認する場合は、Piが作成したnpmディレクトリで次を実行する。 [pi-lensのインストール補足](https://github.com/apmantza/pi-lens/blob/v4.6.2/docs/usage.md#install-notes) · [npmのスクリプト承認](https://docs.npmjs.com/cli/commands/npm-install-scripts/)
+Claude Code経由のモデルを使う場合は `claude auth login` を実行し、Pi内で `/claude-code-status` を確認する。GitHubのIssueやPRを `gh` で扱う場合は、GitHub CLIを入れて `gh auth login` を実行する。 [Piの認証コマンド](https://docs.pi.dev/latest/cli#credential-commands) · [pi-claude-codeの認証](https://github.com/earendil-works/pi-claude-code/blob/d5b5e04c314d3452d357174d16d10dda34daa2d2/README.md#login-and-logout) · [GitHub CLIの認証](https://cli.github.com/manual/gh_auth_login)
+
+### 4. Piを起動して確認する
+
+`pi` を起動すると、`settings.json` の `packages` にある未導入の拡張が、指定のnpm版またはGitコミットで自動的にインストールされる。取得に失敗した拡張は、次の起動時か `/reload` で再試行される。 [Pi 1.10.0のパッケージ管理](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/packages.md#install-and-manage-packages)
+
+1. `/model` で使用するOpenAI Codexモデルを確認する。
+1. `/context`、`/lens-health`、`/fff-health` で拡張が応答することを確認する。
+1. `/mcp` で `chrome-devtools` が接続済みになったら、Piに `list_pages` でChromeのページ一覧を確認するよう依頼する。
+1. 対話シェルは `!i bash --noprofile --norc -i` で開き、`exit` でPiへ戻ることを確認する。
+
+Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたときに、専用の一時プロファイルでChromeを起動する。安定版の標準位置から自動検出するので、Chromeを独自の場所に入れた端末では、`~/.pi/agent/mcp.json` の `mcpServers.chrome-devtools.args` に `--executable-path=/path/to/chrome` を追加する。配置先は端末固有のため、共有する差分からは外す。 [Chrome DevTools MCPの動作確認](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt) · [Chrome起動オプション](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/#browser-launch-options)
+
+初回起動時にnpm 12で `@ast-grep/cli@0.51.3` の `postinstall` が保留と表示され、その版を確認して承認する場合は、Piが作成したnpmディレクトリで次を実行する。 [pi-lensのインストール補足](https://github.com/apmantza/pi-lens/blob/v4.6.2/docs/usage.md#install-notes) · [npmのスクリプト承認](https://docs.npmjs.com/cli/commands/npm-install-scripts/)
 
 ```sh
 (
@@ -73,20 +77,3 @@ npm 12で `@ast-grep/cli@0.51.3` の `postinstall` が保留と表示され、�
     ./node_modules/.bin/ast-grep --version
 )
 ```
-
-### 4. 端末で認証する
-
-```sh
-pi auth login openai-codex
-```
-
-Claude Code経由のモデルを使う場合は `claude auth login` を実行し、Pi内で `/claude-code-status` を確認する。GitHubのIssueやPRを `gh` で扱う場合は、GitHub CLIを入れて `gh auth login` を実行する。 [Piの認証コマンド](https://docs.pi.dev/latest/cli#credential-commands) · [pi-claude-codeの認証](https://github.com/earendil-works/pi-claude-code/blob/d5b5e04c314d3452d357174d16d10dda34daa2d2/README.md#login-and-logout) · [GitHub CLIの認証](https://cli.github.com/manual/gh_auth_login)
-
-### 5. Piで確認する
-
-1. `/model` で使用するOpenAI Codexモデルを確認する。
-1. `/context`、`/lens-health`、`/fff-health` で拡張が応答することを確認する。
-1. `/mcp` で `chrome-devtools` が接続済みになったら、Piに `list_pages` でChromeのページ一覧を確認するよう依頼する。
-1. 対話シェルは `!i bash --noprofile --norc -i` で開き、`exit` でPiへ戻ることを確認する。
-
-Chrome DevTools MCPはブラウザを使うツールが最初に呼ばれたときに、専用の一時プロファイルでChromeを起動する。安定版の標準位置から自動検出するので、Chromeを独自の場所に入れた端末では、`~/.pi/agent/mcp.json` の `mcpServers.chrome-devtools.args` に `--executable-path=/path/to/chrome` を追加する。配置先は端末固有のため、共有する差分からは外す。 [Chrome DevTools MCPの動作確認](https://github.com/ChromeDevTools/chrome-devtools-mcp#your-first-prompt) · [Chrome起動オプション](https://developer.chrome.com/docs/devtools/agents/get-started/configuration/#browser-launch-options)
