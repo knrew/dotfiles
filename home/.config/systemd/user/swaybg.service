@@ -1,0 +1,13 @@
+[Unit]
+Description=Black background for the Wayland session
+PartOf=graphical-session.target dotfiles-graphical-session.target
+After=graphical-session.target dotfiles-graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+ExecStart=/usr/bin/swaybg --color 000000
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

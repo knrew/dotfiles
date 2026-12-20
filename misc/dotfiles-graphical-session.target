@@ -1,0 +1,9 @@
+[Unit]
+Description=Dotfiles services for the graphical session
+DefaultDependencies=no
+After=graphical-session.target
+PartOf=graphical-session.target
+Wants=waybar.service swayidle.service mako.service swaybg.service
+
+[Install]
+WantedBy=graphical-session.target
