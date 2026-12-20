@@ -6,6 +6,8 @@ export QT_IM_MODULE=fcitx
 [[ $XDG_VTNR == 1 ]] || return 0
 
 () {
+  # On TTY1, i3 (X11) is the default. To switch at the next login, set
+  # tty1_session=hyprland or tty1_session=niri in $ZDOTDIR/.zprofile.local.
   local tty1_session=i3
   if [[ -f $ZDOTDIR/.zprofile.local ]]; then
     source "$ZDOTDIR/.zprofile.local" || return 1

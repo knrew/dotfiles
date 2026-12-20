@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Run as the logged-in user after `dotkoke install` to enable the user services
+# for future Wayland sessions. Undo with `./misc/uninstall-systemd-service.sh`
+# from the same checkout.
+
 set -euo pipefail
 
 if (($# != 0)); then
