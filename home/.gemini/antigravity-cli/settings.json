@@ -1,0 +1,11 @@
+{
+  "model": "Gemini 4 Neon (XHigh)",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.py",
+    "enabled": true,
+    "stack_with_default": true
+  }
+}
