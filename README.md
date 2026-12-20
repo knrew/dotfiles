@@ -46,7 +46,7 @@ dotkoke install --config ~/.dotfiles/home/.config/dotkoke/dotkoke_config.toml
 ./misc/setup-systemd-service.sh
 ```
 
-現在の設定対象は `dotfiles-wayland.target`。次回のグラフィカルセッションから、systemd のユーザー環境で `WAYLAND_DISPLAY` が空でないときだけ Waybar、Swayidle、Mako、Swaybg が起動する。
+現在の設定対象は `dotfiles-graphical-session.target`。次回のグラフィカルセッションから、systemd のユーザー環境で `WAYLAND_DISPLAY` が空でないときだけ Waybar、Swayidle、Mako、Swaybg が起動する。
 
 セットアップを取り消すには、同じユーザーで、セットアップに使ったリポジトリから次を実行する。稼働中のターゲットとその4サービスを停止し、スクリプトが配置したターゲットのリンクを削除する。
 

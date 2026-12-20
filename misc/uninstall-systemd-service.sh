@@ -9,7 +9,7 @@ fi
 
 config_dir=${XDG_CONFIG_HOME:-$HOME/.config}
 unit_dir=$config_dir/systemd/user
-target=dotfiles-wayland.target
+target=dotfiles-graphical-session.target
 
 if [[ ! -d $unit_dir ]]; then
   exit 0

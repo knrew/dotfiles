@@ -1,8 +1,8 @@
 [Unit]
 Description=Waybar for the graphical session
 Documentation=https://github.com/Alexays/Waybar/wiki/
-PartOf=graphical-session.target dotfiles-wayland.target
-After=graphical-session.target dotfiles-wayland.target
+PartOf=graphical-session.target dotfiles-graphical-session.target
+After=graphical-session.target dotfiles-graphical-session.target
 Requisite=graphical-session.target
 
 [Service]

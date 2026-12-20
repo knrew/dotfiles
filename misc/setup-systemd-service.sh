@@ -9,7 +9,7 @@ fi
 
 config_dir=${XDG_CONFIG_HOME:-$HOME/.config}
 unit_dir=$config_dir/systemd/user
-target=dotfiles-wayland.target
+target=dotfiles-graphical-session.target
 target_file=$(realpath -e -- "$(dirname -- "${BASH_SOURCE[0]}")/$target")
 for service in waybar.service swayidle.service mako.service swaybg.service; do
   if [[ ! -f $unit_dir/$service ]]; then
