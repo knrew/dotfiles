@@ -6,6 +6,7 @@ After=graphical-session.target
 Requisite=graphical-session.target
 
 [Service]
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
 ExecStart=/bin/sh %h/.config/waybar/start.sh
 ExecReload=kill -SIGUSR2 $MAINPID
 Restart=on-failure

@@ -5,6 +5,7 @@ After=graphical-session.target
 Requisite=graphical-session.target
 
 [Service]
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
 ExecStart=/usr/bin/swayidle -w \
   timeout 900 "sh '%h/.config/wayland/session-action.sh' power-off" \
   resume "sh '%h/.config/wayland/session-action.sh' power-on" \

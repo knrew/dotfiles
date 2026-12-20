@@ -38,19 +38,35 @@ cp ~/.dotfiles/home/.config/dotkoke/dotkoke_config_template.toml ~/.dotfiles/hom
 dotkoke install --config ~/.dotfiles/home/.config/dotkoke/dotkoke_config.toml
 ```
 
+## TTY1のセッション選択（Arch Linux）
+
+どの端末にも同じ設定ファイルを展開する。TTY1にログインすると、既定では `startx` が `~/.xinitrc` を通じてi3を起動する。X11とi3を使う端末では追加の設定は不要。
+
+Waylandを使う端末では、`dotkoke install` の前に `~/.dotfiles/home/.config/zsh/.zprofile.local` を作り、次の1行を書く。このファイルはGitの管理対象外で、展開後は `~/.config/zsh/.zprofile.local` から編集できる。
+
+```zsh
+tty1_session=hyprland
+```
+
+| `tty1_session` | セッション | 起動コマンド |
+| --- | --- | --- |
+| `i3`（既定） | X11 + i3 | `startx` |
+| `hyprland` | Wayland + Hyprland | `start-hyprland` |
+| `niri` | Wayland + niri | `niri-session -l` |
+
+変更は次回のTTY1ログインから有効になる。指定が無効な場合や起動コマンドが見つからない場合は、エラーを表示してシェルに残る。一時的に切り替えるには、セッションからログアウトし、`Ctrl+Alt+F2` でTTY2にログインして表のコマンドを実行する。
+
 ## Waylandセッション（Arch Linux）
 
-Hyprland 0.57以降と、既存のWayland用パッケージ（Waybar、Fuzzel、Mako、Swaylock、Swayidle、Swaybg、Fcitx5）を使う。
+Hyprland 0.57以降またはniriと、Waybar、Fuzzel、Mako、Swaylock、Swayidle、Swaybg、Fcitx5を使う。
 
-dotkokeで展開した後、ユーザーサービスの定義を読み直す。初回のみ、未設定のサービスを有効にする。
+Waylandを使う端末では、dotkokeで展開した後にユーザーサービスの定義を読み直す。初回のみ、未設定のサービスを有効にする。これらのサービスはsystemdのユーザー環境で `WAYLAND_DISPLAY` に値があるときだけ起動する。
 
 ```sh
 systemctl --user daemon-reload
 systemctl --user enable waybar.service swayidle.service mako.service swaybg.service
 ```
 
-- TTY1の起動先は、`.zprofile` の `tty1_session=hyprland` で指定する。`tty1_session=niri` に変更すると、次のログインからniriが自動起動する。
-- 一時的に切り替えるときは起動中のセッションからログアウトし、`Ctrl+Alt+F2` でTTY2にログインする。Hyprlandは `start-hyprland`、niriは `niri-session -l` で起動する。
 - Hyprlandを終了するには `Super+Shift+Esc` または電源メニューの Log out を使う。
 - Bluetoothとネットワークのトレイアイコンには `blueman` と `network-manager-applet` を使う。
 - 電源メニューはWaybarの右端または `Super+Shift+E` で開く。アイドル時には15分で画面を消灯し、30分でロックする。

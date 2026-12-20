@@ -41,9 +41,9 @@ unset _trash_cmd
 
 # clipboard
 _wl_copy_cmd=wl-copy
-if [[ ${XDG_SESSION_TYPE-} == wayland ]] && (($+commands[$_wl_copy_cmd])); then
+if [[ -n ${WAYLAND_DISPLAY-} ]] && ((${+commands[$_wl_copy_cmd]})); then
   alias clip=$_wl_copy_cmd
-elif [[ ${XDG_SESSION_TYPE-} == x11 ]] && ((${+commands[xclip]})); then
+elif [[ -n ${DISPLAY-} ]] && ((${+commands[xclip]})); then
   alias clip="xclip -selection c"
 fi
 unset _wl_copy_cmd
