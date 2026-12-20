@@ -62,9 +62,9 @@ systemctl --user enable waybar.service swayidle.service mako.service swaybg.serv
 
 | 撮影範囲 | スクリーンショット | 録画の開始・停止 |
 | --- | --- | --- |
-| フォーカス中のモニター全体 | `Super+Print` | `Super+Backspace` |
-| 範囲選択 | `Super+Shift+Print` | `Super+Shift+Backspace` |
-| フォーカス中のウィンドウ | `Super+Ctrl+Print` | `Super+Ctrl+Backspace` |
+| フォーカス中のモニター全体 | `Super+Print` / `Super+\` | `Super+Backspace` |
+| 範囲選択 | `Super+Shift+Print` / `Super+Shift+\` | `Super+Shift+Backspace` |
+| フォーカス中のウィンドウ | `Super+Ctrl+Print` / `Super+Ctrl+\` | `Super+Ctrl+Backspace` |
 
 - 静止画は `~/Pictures/screenshots/` にPNGを保存し、画像をクリップボードにもコピーする。
 - 録画中はどの録画キーでも停止できる。映像のみのMP4を `~/Videos/recordings/` に保存し、停止時にファイルのURIをクリップボードへコピーする。
