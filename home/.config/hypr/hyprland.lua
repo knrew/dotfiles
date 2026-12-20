@@ -11,7 +11,7 @@ local external_monitor = "desc:Dell Inc. DELL S2725DC BDLL3K4"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 hl.monitor({ output = internal_monitor, mode = "preferred", position = "0x0", scale = 1 })
-hl.monitor({ output = external_monitor, mode = "preferred", position = "-2560x0", scale = 1 })
+hl.monitor({ output = external_monitor, mode = "preferred", position = "1920x0", scale = 1 })
 
 local function assign_workspaces_to_monitors()
   local internal = hl.get_monitor(internal_monitor)
@@ -235,11 +235,13 @@ for _, mode in ipairs({
   { modifiers = "SHIFT + ", target = "region", description = "selected area" },
   { modifiers = "CTRL + ", target = "window", description = "focused window" },
 }) do
-  hl.bind(
-    "SUPER + " .. mode.modifiers .. "Print",
-    hl.dsp.exec_cmd("sh " .. config_root .. "/hypr/screenshot.sh " .. mode.target),
-    { description = "Screenshot: " .. mode.description }
-  )
+  for _, key in ipairs({ "Print", "backslash" }) do
+    hl.bind(
+      "SUPER + " .. mode.modifiers .. key,
+      hl.dsp.exec_cmd("sh " .. config_root .. "/hypr/screenshot.sh " .. mode.target),
+      { description = "Screenshot: " .. mode.description }
+    )
+  end
   hl.bind(
     "SUPER + " .. mode.modifiers .. "BackSpace",
     hl.dsp.exec_cmd("sh " .. config_root .. "/hypr/record.sh " .. mode.target),
