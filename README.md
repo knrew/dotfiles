@@ -38,11 +38,29 @@ cp ~/.dotfiles/home/.config/dotkoke/dotkoke_config_template.toml ~/.dotfiles/hom
 dotkoke install --config ~/.dotfiles/home/.config/dotkoke/dotkoke_config.toml
 ```
 
+### systemd ユーザーサービス（Arch Linux）
+
+展開後、ログイン中のユーザーでリポジトリのルートから実行する。X11 と Wayland で手順は共通。
+
+```sh
+./misc/setup-systemd-service.sh
+```
+
+現在の設定対象は `dotfiles-wayland.target`。次回のグラフィカルセッションから、systemd のユーザー環境で `WAYLAND_DISPLAY` が空でないときだけ Waybar、Swayidle、Mako、Swaybg が起動する。
+
+セットアップを取り消すには、同じユーザーで、セットアップに使ったリポジトリから次を実行する。稼働中のターゲットとその4サービスを停止し、スクリプトが配置したターゲットのリンクを削除する。
+
+```sh
+./misc/uninstall-systemd-service.sh
+```
+
+どちらのスクリプトも繰り返し実行できる。dotkoke で展開した設定ファイルと、個別に有効化したサービスの有効化リンクは引き続き使える。
+
 ## TTY1のセッション選択（Arch Linux）
 
-どの端末にも同じ設定ファイルを展開する。TTY1にログインすると、既定では `startx` が `~/.xinitrc` を通じてi3を起動する。X11とi3を使う端末では追加の設定は不要。
+TTY1にログインすると、既定では `startx` が `~/.xinitrc` を通じてi3を起動する。
 
-Waylandを使う端末では、`dotkoke install` の前に `~/.dotfiles/home/.config/zsh/.zprofile.local` を作り、次の1行を書く。このファイルはGitの管理対象外で、展開後は `~/.config/zsh/.zprofile.local` から編集できる。
+端末ごとに起動するセッションを選ぶには、Gitの管理対象外の `~/.config/zsh/.zprofile.local` に次のように書く。
 
 ```zsh
 tty1_session=hyprland
@@ -58,14 +76,7 @@ tty1_session=hyprland
 
 ## Waylandセッション（Arch Linux）
 
-Hyprland 0.57以降またはniriと、Waybar、Fuzzel、Mako、Swaylock、Swayidle、Swaybg、Fcitx5を使う。
-
-Waylandを使う端末では、dotkokeで展開した後にユーザーサービスの定義を読み直す。初回のみ、未設定のサービスを有効にする。これらのサービスはsystemdのユーザー環境で `WAYLAND_DISPLAY` に値があるときだけ起動する。
-
-```sh
-systemctl --user daemon-reload
-systemctl --user enable waybar.service swayidle.service mako.service swaybg.service
-```
+Hyprland 0.57以降またはniriと、Waybar、Fuzzel、Mako、Swaylock、Swayidle、Swaybg、Fcitx5をインストールする。
 
 - Hyprlandを終了するには `Super+Shift+Esc` または電源メニューの Log out を使う。
 - Bluetoothとネットワークのトレイアイコンには `blueman` と `network-manager-applet` を使う。
@@ -88,7 +99,7 @@ systemctl --user enable waybar.service swayidle.service mako.service swaybg.serv
 
 ## 運用ルール
 
-- 新しいファイルの作成は，`.dotfiles/home/`以下で行う．$HOME以下に直接ファイル作成は行わない．ファイルを作成した場合，`dotkoke install`により展開する．
+- dotkoke の管理対象に加えるファイルは `.dotfiles/home/` 以下で作成し、`dotkoke install` で展開する。
   - 直接作成した場合や，あとから管理対象に加えることになったファイルは`dotkoke add <PATH>`コマンドによって行う．
 - (管理対象の)ファイルの削除には`dotkoke remove <PATH>`によって行う．`rm`コマンドを使った直接的な削除は行わないこと．
 - 管理対象のファイルは`dotfiles/home/`以下のみ．その外側にファイルを置くこともできるが，$HOMEには展開されない．
