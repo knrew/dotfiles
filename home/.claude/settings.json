@@ -16,6 +16,17 @@
     "command": "~/.claude/statusline.sh",
     "refreshInterval": 60
   },
+  "enabledPlugins": {
+    "pstack@pstack-ports": true
+  },
+  "extraKnownMarketplaces": {
+    "pstack-ports": {
+      "source": {
+        "source": "github",
+        "repo": "knrew/pstack"
+      }
+    }
+  },
   "language": "Japanese",
   "spinnerTipsEnabled": false,
   "modelSettings": {
