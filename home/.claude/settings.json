@@ -9,6 +9,7 @@
     "sessionUrl": false
   },
   "permissions": {
+    "allow": ["WebSearch", "WebFetch"],
     "deny": ["Bash(sudo:*)", "Bash(su:*)", "Bash(gh repo delete:*)"],
     "ask": ["Bash(gh pr merge:*)"],
     "defaultMode": "auto"
