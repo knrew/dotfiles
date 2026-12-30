@@ -1,5 +1,8 @@
 {
   "cleanupPeriodDays": 3650,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+  },
   "attribution": {
     "commit": "",
     "pr": "",
@@ -46,12 +49,13 @@
   "advisorModel": "opus",
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
-  "idleCompaction": false,
   "askUserQuestionTimeout": "never",
   "autoUpdatesChannel": "latest",
   "timeFormat": "24-hour",
   "autoMemoryEnabled": false,
+  "skipWorkflowUsageWarning": true,
   "theme": "light",
   "editorMode": "vim",
+  "idleCompaction": false,
   "skipAutoPermissionPrompt": true
 }
