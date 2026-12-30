@@ -10,7 +10,7 @@
     "ask": ["Bash(gh pr merge:*)"],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "fable",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh",
@@ -19,11 +19,17 @@
   "language": "Japanese",
   "spinnerTipsEnabled": false,
   "modelSettings": {
-    "claude-opus-5-5": {
+    "claude-fable-5-2": {
       "effortLevel": "high"
     },
-    "claude-sonnet-5-5": {
+    "claude-haiku-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-6": {
       "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "xhigh"
     }
   },
   "advisorModel": "opus",
